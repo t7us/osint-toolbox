@@ -100,7 +100,7 @@ with sync_playwright() as p:
     pg.click("button:has-text('قضية جديدة')"); pg.wait_for_selector("article.note", state="detached")
     check("new case is empty and selected", pg.locator("select").first.input_value() != list(data["cases"].keys())[0])
     pg.locator("input.hidefile").set_input_files(path)
-    pg.wait_for_function("document.querySelectorAll('select option').length>=3")
+    pg.wait_for_function("document.querySelector('select') && document.querySelector('select').options.length>=3", timeout=5000)
     check("import adds a case", pg.locator("select").first.locator("option").count() >= 3)
     bad = os.path.join(tempfile.mkdtemp(), "bad.json"); open(bad, "w").write('{"cases":{"x":{"name":1}}}')
     pg.locator("input.hidefile").set_input_files(bad)
