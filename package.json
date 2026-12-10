@@ -1,0 +1,14 @@
+{
+  "name": "osint-toolbox",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OSINT toolbox: lookup links, local analysis tools, notebook, checklists and a 140+ tool directory. Runs fully in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/lib.test.js && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:ui": "python3 tests/ui_test.py",
+    "docs": "node scripts/gen_catalog_md.js",
+    "docs:check": "node scripts/gen_catalog_md.js --check",
+    "links": "python3 scripts/check_links.py"
+  }
+}

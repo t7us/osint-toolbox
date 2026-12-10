@@ -1,0 +1,24 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Library tests (Node)
+        run: node --test tests/lib.test.js
+      - name: Python tool tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Catalog document is up to date
+        run: node scripts/gen_catalog_md.js --check
+      - name: Browser tests (Playwright)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python tests/ui_test.py
